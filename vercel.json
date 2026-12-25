@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/api/ai-control", "destination": "/ai-control.json" }
+  ]
+}

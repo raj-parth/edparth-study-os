@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-25T10:39:00+05:30",
+  "note": "Shifted 24 Dec plan to Today (25 Dec): Atoms + Nuclei, Matrices + Sets, IUPAC (Day 2/3), Periodicity + Basic Concepts, Daily Mock (8 AM - 2:30 AM)",
+  "command": "apply_24h_plan",
+  "plan": {
+    "date": "2026-12-25",
+    "blocks": [
+      {
+        "uid": "sheet_phy_2_2026-12-25",
+        "chapterId": "phy_2",
+        "title": "Atoms",
+        "subject": "Physics",
+        "subCategory": "Physics",
+        "startHour": 8,
+        "duration": 2,
+        "focusType": "Revision",
+        "done": false
+      },
+      {
+        "uid": "sheet_phy_3_2026-12-25",
+        "chapterId": "phy_3",
+        "title": "Nuclei",
+        "subject": "Physics",
+        "subCategory": "Physics",
+        "startHour": 10,
+        "duration": 2,
+        "focusType": "Revision",
+        "done": false
+      },
+      {
+        "uid": "sheet_chem_oc_2026-12-25",
+        "chapterId": "chem_oc_1",
+        "title": "Organic (Day 2/3): IUPAC Nomenclature",
+        "subject": "Chemistry",
+        "subCategory": "Organic",
+        "startHour": 12,
+        "duration": 2,
+        "focusType": "Short Notes",
+        "done": false
+      },
+      {
+        "uid": "sheet_lunch_2026-12-25",
+        "chapterId": "routine_break",
+        "title": "Lunch & Short Recharge",
+        "subject": "Routine",
+        "subCategory": "Rest",
+        "startHour": 14,
+        "duration": 1,
+        "focusType": "Rest/Mock",
+        "done": false
+      },
+      {
+        "uid": "sheet_chmock_2026-12-25",
+        "chapterId": "routine_ch_mock",
+        "title": "Daily Chapter-wise Mock Test",
+        "subject": "Routine",
+        "subCategory": "Exam",
+        "startHour": 15,
+        "duration": 2,
+        "focusType": "Mock",
+        "done": false
+      },
+      {
+        "uid": "sheet_ana_2026-12-25",
+        "chapterId": "routine_analysis",
+        "title": "Mock Analysis & Mistake Log",
+        "subject": "Routine",
+        "subCategory": "Exam",
+        "startHour": 17,
+        "duration": 1,
+        "focusType": "Revision",
+        "done": false
+      },
+      {
+        "uid": "sheet_math_2_2026-12-25",
+        "chapterId": "math_2",
+        "title": "Matrices",
+        "subject": "Maths",
+        "subCategory": "Maths",
+        "startHour": 18,
+        "duration": 2,
+        "focusType": "Questions",
+        "done": false
+      },
+      {
+        "uid": "sheet_dinner_2026-12-25",
+        "chapterId": "routine_break",
+        "title": "Dinner & Walk / Recharge",
+        "subject": "Routine",
+        "subCategory": "Rest",
+        "startHour": 20,
+        "duration": 1,
+        "focusType": "Rest/Mock",
+        "done": false
+      },
+      {
+        "uid": "sheet_math_3_2026-12-25",
+        "chapterId": "math_3",
+        "title": "Sets",
+        "subject": "Maths",
+        "subCategory": "Maths",
+        "startHour": 21,
+        "duration": 2,
+        "focusType": "Questions",
+        "done": false
+      },
+      {
+        "uid": "sheet_chem_ic_pc_2026-12-25",
+        "chapterId": "chem_ic_1",
+        "title": "Periodicity (Day 2/3) + Basic Concepts (Day 2/2)",
+        "subject": "Chemistry",
+        "subCategory": "Inorganic",
+        "startHour": 23,
+        "duration": 2,
+        "focusType": "Revision",
+        "done": false
+      },
+      {
+        "uid": "sheet_night_pyq_2026-12-25",
+        "chapterId": "routine_pyq",
+        "title": "PCM PYQs & Formula Recall",
+        "subject": "Routine",
+        "subCategory": "Practice",
+        "startHour": 1,
+        "duration": 1.5,
+        "focusType": "PYQs",
+        "done": false
+      }
+    ]
+  },
+  "links": []
+}

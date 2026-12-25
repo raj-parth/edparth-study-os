@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="bento">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EdParth — 24h JEE Study Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+  <div class="petals-layer petals-foreground" id="petalsForeground" aria-hidden="true"></div>
+  <div class="stage-backdrop">
+    <div class="window-shell">
+      <!-- TOP BAR WITH TOP-RIGHT NOTCH -->
+      <header class="window-topbar">
+        <div class="topbar-left">
+          <div class="brand-square" title="EdParth Study OS">EP</div>
+          <nav class="nav-pills" role="tablist">
+            <button class="nav-pill active" data-view="planner">Study Planner</button>
+            <button class="nav-pill" data-view="mastery" data-subject="Physics">Physics</button>
+            <button class="nav-pill" data-view="mastery" data-subject="Chemistry">Chemistry</button>
+            <button class="nav-pill" data-view="mastery" data-subject="Maths">Maths</button>
+            <button class="nav-pill" data-view="resources">Links &amp; PDFs</button>
+            <button class="nav-pill" data-view="focus">Focus &amp; Notes</button>
+          </nav>
+        </div>
+
+        <div class="topbar-notch">
+          <button class="notch-circle" id="btnExamDate" title="Target JEE Date">
+            <span id="examDaysShort">--d</span>
+          </button>
+          <button class="notch-circle" id="btnAiSync" title="Sync AI Bridge">
+            <span class="ai-dot" id="aiDot"></span>
+          </button>
+          <select id="themeSelect" class="notch-pill-select" title="Switch Theme">
+            <option value="bento">Bento Light</option>
+            <option value="rose">Rose Petal</option>
+            <option value="matcha">Matcha Leaf</option>
+            <option value="lavender">Lavender Mist</option>
+            <option value="sky">Porcelain Sky</option>
+            <option value="dark">Midnight Bento</option>
+          </select>
+          <div class="notch-pill-clock" title="Live Local Time">
+            <span id="liveClockTime">--:--</span>
+            <span class="clock-bright-dot"></span>
+          </div>
+        </div>
+      </header>
+
+      <!-- BENTO SUMMARY GRID (Apple / Bento Grid Study OS) -->
+      <section class="bento-hero-grid">
+        <div class="bento-card bento-span-2 bento-focus-card">
+          <div class="bento-top-row">
+            <span class="bento-eyebrow" id="liveClockDate">Thu, 25 Dec • Study Desk</span>
+            <span class="bento-pill-tag" id="heroCountdownFull">-- days to JEE</span>
+          </div>
+          <h1 class="bento-headline" id="heroNowTitle">Study Desk (8 AM – 2:30 AM)</h1>
+          <p class="bento-subline" id="heroNowSub">18.5h Study Window • Drag chapters into any slot below</p>
+          <div class="bento-progress-wrap">
+            <div class="bento-progress-head">
+              <span class="muted" id="allocSummaryText">0h planned / 18.5h (8:00 AM – 2:30 AM)</span>
+              <button class="btn-primary btn-sm" id="btnHeroStartFocus">Start Focus Timer</button>
+            </div>
+            <div class="alloc-track" id="allocTrack"></div>
+          </div>
+        </div>
+
+        <div class="bento-card bento-stats-card">
+          <div class="bento-card-label">Today's Subject Split</div>
+          <div class="bento-split-grid">
+            <div class="split-tile phy">
+              <span>Physics</span>
+              <strong id="dockPhy">0h</strong>
+            </div>
+            <div class="split-tile chem">
+              <span>Chemistry</span>
+              <strong id="dockChem">0h</strong>
+            </div>
+            <div class="split-tile math">
+              <span>Maths</span>
+              <strong id="dockMath">0h</strong>
+            </div>
+            <div class="split-tile routine">
+              <span>Mock / Rest</span>
+              <strong id="hrsRoutine">0h</strong>
+            </div>
+          </div>
+          <span class="hidden" id="hrsPhy">0h</span>
+          <span class="hidden" id="hrsChem">0h</span>
+          <span class="hidden" id="hrsMath">0h</span>
+          <span class="hidden" id="hrsFree">18.5h</span>
+        </div>
+
+        <div class="bento-card bento-controls-card">
+          <div class="bento-card-label">Day Controls</div>
+          <input type="date" id="plannerDate" class="date-input" style="width:100%;" />
+          <div class="date-controls" style="width:100%; justify-content:space-between;">
+            <button class="btn-ghost" id="btnPrevDay" title="Previous Day" style="flex:1; justify-content:center;">&larr; Prev</button>
+            <button class="btn-ghost" id="btnToday" style="flex:1; justify-content:center;">Today</button>
+            <button class="btn-ghost" id="btnNextDay" title="Next Day" style="flex:1; justify-content:center;">Next &rarr;</button>
+          </div>
+          <div class="bento-action-stack">
+            <button class="btn-primary" id="btnLoadSheetDay" style="width:100%; justify-content:center;">Load Sheet Plan</button>
+            <div style="display:flex; gap:8px; width:100%;">
+              <button class="btn-secondary" id="btnOpenAiModal" style="flex:1; justify-content:center;">Auto-Build</button>
+              <button class="btn-secondary" id="btnClearDay" style="flex:1; justify-content:center;">Clear Day</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN INTERACTIVE WORKSPACE -->
+      <main class="workspace-body">
+        <!-- ==================== VIEW 1: 24H PLANNER ==================== -->
+        <section id="view-planner" class="view active">
+
+          <div class="planner-grid">
+            <!-- LEFT: DRAGGABLE CHAPTER BANK -->
+            <aside class="chapter-bank card">
+              <div class="card-head">
+                <h3>Revision Box</h3>
+                <span class="badge" id="bankCountBadge">87</span>
+              </div>
+              <input type="search" id="bankSearch" class="search-input" placeholder="Search chapter (e.g. Rotational, GOC)..." />
+              <div class="filter-row" id="bankSubjectFilters">
+                <button class="chip active" data-sub="All">All</button>
+                <button class="chip" data-sub="Physics">Physics</button>
+                <button class="chip" data-sub="Physical">Physical</button>
+                <button class="chip" data-sub="Inorganic">Inorganic</button>
+                <button class="chip" data-sub="Organic">Organic</button>
+                <button class="chip" data-sub="Maths">Maths</button>
+                <button class="chip" data-sub="Routine">Routine</button>
+              </div>
+              <div class="filter-row" id="bankRatingFilters">
+                <button class="chip active" data-rating="All">Any Level</button>
+                <button class="chip poor" data-rating="poor">Poor</button>
+                <button class="chip good" data-rating="good">Good</button>
+                <button class="chip best" data-rating="best">Best</button>
+              </div>
+              <p class="drag-hint">Drag any chapter into an hour slot on the right, or click <b>+ Add</b>.</p>
+              <div class="bank-list" id="bankList"></div>
+            </aside>
+
+            <!-- RIGHT: 8:00 AM - 2:30 AM TIMELINE -->
+            <div class="timeline-panel card">
+              <div class="card-head">
+                <h3>Study Timeline (08:00 AM – 02:30 AM)</h3>
+                <span class="muted">18.5h Window • Drop chapters onto any time slot</span>
+              </div>
+              <div class="timeline-slots" id="timelineSlots"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 2: 87 CHAPTERS MASTERY ==================== -->
+        <section id="view-mastery" class="view">
+          <div class="mastery-stats-grid">
+            <div class="stat-card">
+              <div class="stat-label" id="masterySubjectTitle">Subject Chapters</div>
+              <div class="stat-value" id="statSubjectTotal">29</div>
+              <div class="stat-sub" id="statSubjectSub">Target schedule &amp; practice</div>
+            </div>
+            <div class="stat-card best-border">
+              <div class="stat-label">Best (Sab Yaad)</div>
+              <div class="stat-value text-best" id="statBest">0</div>
+              <div class="stat-sub">Fully confident</div>
+            </div>
+            <div class="stat-card good-border">
+              <div class="stat-label">Good (Aadha Hua)</div>
+              <div class="stat-value text-good" id="statGood">0</div>
+              <div class="stat-sub">Needs revision</div>
+            </div>
+            <div class="stat-card poor-border">
+              <div class="stat-label">Poor (Weak / Pending)</div>
+              <div class="stat-value text-poor" id="statPoor">0</div>
+              <div class="stat-sub">High priority</div>
+            </div>
+          </div>
+
+          <div class="card mastery-controls">
+            <input type="search" id="masterySearch" class="search-input" placeholder="Search chapters..." />
+            <div class="filter-row hidden" id="masteryChemFilters">
+              <button class="chip active" data-sub="Chemistry">All Chemistry (24)</button>
+              <button class="chip" data-sub="Organic">Organic (9)</button>
+              <button class="chip" data-sub="Inorganic">Inorganic (6)</button>
+              <button class="chip" data-sub="Physical">Physical (9)</button>
+            </div>
+            <div class="filter-row" id="masteryRatingFilters">
+              <button class="chip active" data-rating="All">All Status</button>
+              <button class="chip poor" data-rating="poor">Poor</button>
+              <button class="chip good" data-rating="good">Good</button>
+              <button class="chip best" data-rating="best">Best</button>
+              <button class="chip" data-rating="none">Unrated</button>
+            </div>
+          </div>
+
+          <div class="mastery-grid" id="masteryGrid"></div>
+        </section>
+
+        <!-- ==================== VIEW 3: LINKS & PDFs HUB ==================== -->
+        <section id="view-resources" class="view">
+          <div class="resources-layout">
+            <div class="card">
+              <div class="card-head">
+                <h3>Subject-Wise Study Links</h3>
+                <div class="filter-row" id="resourceSubjectFilters" style="margin-bottom:0;">
+                  <button class="chip active" data-sub="All">All</button>
+                  <button class="chip" data-sub="Physics">Physics</button>
+                  <button class="chip" data-sub="Chemistry">Chemistry</button>
+                  <button class="chip" data-sub="Maths">Maths</button>
+                  <button class="chip" data-sub="General">General</button>
+                </div>
+              </div>
+
+              <form id="addLinkForm" class="inline-form">
+                <select id="linkSubject" class="input-field">
+                  <option value="Physics">Physics</option>
+                  <option value="Chemistry">Chemistry</option>
+                  <option value="Maths">Maths</option>
+                  <option value="General">General</option>
+                </select>
+                <input type="text" id="linkTitle" class="input-field" placeholder="Link Title (e.g. HC Verma Solutions)" required />
+                <input type="url" id="linkUrl" class="input-field" placeholder="https://..." required />
+                <input type="text" id="linkNote" class="input-field" placeholder="Short note (optional)" />
+                <button type="submit" class="btn-primary">+ Add Link</button>
+              </form>
+
+              <div class="links-list" id="linksList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Subject-Wise PDFs</h3>
+                <span class="badge" id="pdfCountBadge">0 PDFs</span>
+              </div>
+
+              <div class="pdf-upload-box" id="pdfDropZone">
+                <div class="upload-controls">
+                  <select id="pdfSubject" class="input-field">
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Maths">Maths</option>
+                    <option value="General">General</option>
+                  </select>
+                  <input type="text" id="pdfChapterTag" class="input-field" placeholder="Chapter tag (e.g. Electrostatics)" />
+                  <label class="btn-primary upload-label">
+                    Upload PDF(s)
+                    <input type="file" id="pdfFileInput" accept="application/pdf" multiple hidden />
+                  </label>
+                </div>
+                <p class="muted">Drag &amp; drop PDF files here or click Upload. Saved locally in IndexedDB.</p>
+              </div>
+
+              <div class="pdf-list" id="pdfList"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW 4: FOCUS TIMER, SCRATCHPAD & BACKUP ==================== -->
+        <section id="view-focus" class="view">
+          <div class="focus-layout">
+            <div class="card pomodoro-card">
+              <div class="card-head">
+                <h3>Deep Focus Timer</h3>
+                <span class="badge" id="pomoTodayBadge">0m today</span>
+              </div>
+              <div class="pomo-presets">
+                <button class="chip active" data-mins="25">25m Focus</button>
+                <button class="chip" data-mins="50">50m Deep Work</button>
+                <button class="chip" data-mins="10">10m Break</button>
+              </div>
+              <div class="pomo-clock" id="pomoClock">25:00</div>
+              <select id="pomoChapterSelect" class="input-field" style="width:100%; margin-bottom:14px;">
+                <option value="">-- Link a Chapter (Optional) --</option>
+              </select>
+              <div class="pomo-buttons">
+                <button class="btn-primary" id="btnPomoStart">Start</button>
+                <button class="btn-secondary" id="btnPomoPause">Pause</button>
+                <button class="btn-ghost" id="btnPomoReset">Reset</button>
+              </div>
+            </div>
+
+            <div class="card scratchpad-card">
+              <div class="card-head">
+                <h3>Daily Mistake Log &amp; Notes</h3>
+                <span class="muted" id="scratchpadDateLabel">Today</span>
+              </div>
+              <textarea id="scratchpadText" class="scratchpad-area" placeholder="Write formulas you keep forgetting, silly mistakes, or tomorrow's revision targets... Auto-saved to localStorage."></textarea>
+
+              <div class="backup-bar">
+                <div>
+                  <strong>Local Data Backup</strong>
+                  <span class="muted" style="display:block;">Export or restore all chapters, plans, links &amp; notes.</span>
+                </div>
+                <div class="backup-actions">
+                  <button class="btn-secondary" id="btnExportJson">Export JSON</button>
+                  <label class="btn-secondary upload-label">
+                    Import JSON
+                    <input type="file" id="importJsonInput" accept="application/json" hidden />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- AUTO-PLAN MODAL -->
+  <div class="modal-backdrop hidden" id="aiModal">
+    <div class="modal card">
+      <div class="card-head">
+        <h3>Auto-Build 24-Hour Revision Plan</h3>
+        <button class="icon-btn" id="btnCloseAiModal">&times;</button>
+      </div>
+      <p class="muted" style="margin-bottom:14px;">
+        Pick your study strategy and hours. You can also ask your assistant in chat to push a custom plan directly via the <b>AI Bridge</b>.
+      </p>
+      <div class="form-grid">
+        <label>
+          <span>Strategy</span>
+          <select id="aiStrategy" class="input-field">
+            <option value="weak_first">Fix Poor / Weak Chapters First</option>
+            <option value="balanced_pcm">Balanced PCM Revision</option>
+            <option value="physics_heavy">Physics Heavy Sprint</option>
+            <option value="chemistry_heavy">Chemistry (NCERT + Organic) Sprint</option>
+            <option value="maths_heavy">Maths Problem Solving Sprint</option>
+          </select>
+        </label>
+        <label>
+          <span>Wake Up / Start Hour</span>
+          <select id="aiWakeHour" class="input-field">
+            <option value="8" selected>08:00 AM (8 AM – 2:30 AM)</option>
+            <option value="9">09:00 AM</option>
+          </select>
+        </label>
+        <label>
+          <span>Target Study Hours</span>
+          <select id="aiStudyHours" class="input-field">
+            <option value="12">12 Hours</option>
+            <option value="14">14 Hours</option>
+            <option value="16" selected>16 Hours</option>
+            <option value="18">18 Hours</option>
+          </select>
+        </label>
+        <label>
+          <span>Include 3h Mock Test?</span>
+          <select id="aiIncludeMock" class="input-field">
+            <option value="no">No (Pure Chapter Revision)</option>
+            <option value="yes">Yes (Include 3h Mock + Analysis)</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="btnCancelAiModal">Cancel</button>
+        <button class="btn-primary" id="btnGenerateAiPlan">Generate 24h Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF VIEWER MODAL -->
+  <div class="modal-backdrop hidden" id="pdfModal">
+    <div class="modal modal-wide card">
+      <div class="card-head">
+        <h3 id="pdfModalTitle">PDF Viewer</h3>
+        <button class="icon-btn" id="btnClosePdfModal">&times;</button>
+      </div>
+      <iframe id="pdfFrame" class="pdf-frame" title="PDF Preview"></iframe>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="db.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
